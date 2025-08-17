@@ -9,6 +9,7 @@ import TeamMaker from './pages/TeamMaker';
 import Countdown from './pages/CountdownPage';
 import HowMuchTo from './pages/HowMuchTo';
 import Exp33 from './pages/Exp33';
+import PrivateRoute from './components/PrivateRoute';
 
 const Router = () => {
   return (
@@ -16,9 +17,9 @@ const Router = () => {
       <Route path="/" element={<Navigate to="/characters" replace />} />
       <Route path="/characters" element={<Characters />} />
       <Route path="/summons" element={<Summons />} />
-      <Route path="/mysummons" element={<MySummons />} />
+      <Route path="/mysummons" element={<PrivateRoute><MySummons /></PrivateRoute>} />
       <Route path="/tierMaker" element={<TierMaker />} />
-      <Route path="/teammaker" element={<TeamMaker />} />
+      <Route path="/teammaker" element={<PrivateRoute><TeamMaker /></PrivateRoute>} />
       <Route path="/Countdown" element={<h1><Countdown /></h1>} />
       <Route path="/HowMuchTo" element={<h1><HowMuchTo /></h1>} />
       <Route path="/exp33" element={<h1><Exp33 /></h1>} />

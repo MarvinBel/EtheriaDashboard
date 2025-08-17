@@ -1,0 +1,16 @@
+{
+  "name": "keycloak-theme",
+  "version": "1.0.0",
+  "scripts": {
+    "update:css": "npx @tailwindcss/cli -i ./style.css -o ./themes/nextrun/common/resources/css/index.css --minify",
+    "update:css:watch": "npx @tailwindcss/cli -i ./style.css -o ./themes/nextrun/common/resources/css/index.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.11",
+    "tailwindcss": "^4.1.11"
+  },
+  "volta": {
+    "node": "24.4.1",
+    "npm": "11.4.2"
+  }
+}

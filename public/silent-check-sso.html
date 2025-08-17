@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Silent Check SSO</title>
+</head>
+<body>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const state = urlParams.get('state');
+        const code = urlParams.get('code');
+        const error = urlParams.get('error');
+
+        if (error) {
+            parent.postMessage({ type: 'keycloak-silent-check-sso', error: error }, window.location.origin);
+        } else {
+            parent.postMessage({ type: 'keycloak-silent-check-sso', state: state, code: code }, window.location.origin);
+        }
+    </script>
+</body>
+</html>

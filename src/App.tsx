@@ -3,6 +3,7 @@ import { BrowserRouter } from "react-router-dom";
 import Router from "./router";
 import Navbar from "./components/Navbar";
 import Changelog from "./components/Changelog";
+import { AuthProvider } from "./contexts/AuthContext";
 
 const App: React.FC = () => {
   const [theme, setTheme] = useState<"light" | "dark">("dark");
@@ -36,66 +37,68 @@ const App: React.FC = () => {
   const closeChangelog = () => setChangelogOpen(false);
 
   return (
-    <BrowserRouter>
-      <Navbar />
-      <button
-        onClick={openChangelog}
-        aria-label="Display changelog"
-        style={{
-          position: "fixed",
-          top: 16,
-          right: 80,
-          width: 44,
-          height: 44,
-          borderRadius: "50%",
-          border: "none",
-          backgroundColor: theme === "light" ? "#f0f0f0" : "#333",
-          color: theme === "light" ? "#222" : "#f0f0f0",
-          boxShadow: "0 2px 6px rgba(0,0,0,0.15)",
-          cursor: "pointer",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: 20,
-          transition: "background-color 0.3s ease, color 0.3s ease",
-          zIndex: 9999,
-        }}
-      >
-        {"📝"}
-      </button>
+    <AuthProvider>
+      <BrowserRouter>
+        <Navbar />
+        <button
+          onClick={openChangelog}
+          aria-label="Display changelog"
+          style={{
+            position: "fixed",
+            top: 16,
+            right: 80,
+            width: 44,
+            height: 44,
+            borderRadius: "50%",
+            border: "none",
+            backgroundColor: theme === "light" ? "#f0f0f0" : "#333",
+            color: theme === "light" ? "#222" : "#f0f0f0",
+            boxShadow: "0 2px 6px rgba(0,0,0,0.15)",
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 20,
+            transition: "background-color 0.3s ease, color 0.3s ease",
+            zIndex: 9999,
+          }}
+        >
+          {"📝"}
+        </button>
 
-      <button
-        onClick={toggleTheme}
-        aria-label="Toggle dark mode"
-        style={{
-          position: "fixed",
-          top: 16,
-          right: 16,
-          width: 44,
-          height: 44,
-          borderRadius: "50%",
-          border: "none",
-          backgroundColor: theme === "light" ? "#f0f0f0" : "#333",
-          color: theme === "light" ? "#222" : "#f0f0f0",
-          boxShadow: "0 2px 6px rgba(0,0,0,0.15)",
-          cursor: "pointer",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: 20,
-          transition: "background-color 0.3s ease, color 0.3s ease",
-          zIndex: 9999,
-        }}
-      >
-        {theme === "light" ? "🌙" : "☀️"}
-      </button>
+        <button
+          onClick={toggleTheme}
+          aria-label="Toggle dark mode"
+          style={{
+            position: "fixed",
+            top: 16,
+            right: 16,
+            width: 44,
+            height: 44,
+            borderRadius: "50%",
+            border: "none",
+            backgroundColor: theme === "light" ? "#f0f0f0" : "#333",
+            color: theme === "light" ? "#222" : "#f0f0f0",
+            boxShadow: "0 2px 6px rgba(0,0,0,0.15)",
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 20,
+            transition: "background-color 0.3s ease, color 0.3s ease",
+            zIndex: 9999,
+          }}
+        >
+          {theme === "light" ? "🌙" : "☀️"}
+        </button>
 
-      <Changelog open={changelogOpen} handleClose={closeChangelog} />
+        <Changelog open={changelogOpen} handleClose={closeChangelog} />
 
-      <div style={{ paddingTop: 8 }}>
-        <Router />
-      </div>
-    </BrowserRouter>
+        <div style={{ paddingTop: 8 }}>
+          <Router />
+        </div>
+      </BrowserRouter>
+    </AuthProvider>
   );
 };
 
